@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import HeroDreamFinder from '../components/home/HeroDreamFinder.astro';
+import ExploreCountries from '../components/home/ExploreCountries.astro';
+import FeaturedUniversities from '../components/home/FeaturedUniversities.astro';
+import ScholarshipHub from '../components/home/ScholarshipHub.astro';
+import AdmissionsRoadmaps from '../components/home/AdmissionsRoadmaps.astro';
+import VisaResources from '../components/home/VisaResources.astro';
+import CostPlanning from '../components/home/CostPlanning.astro';
+import SuccessStories from '../components/home/SuccessStories.astro';
+import LatestGuides from '../components/home/LatestGuides.astro';
+import Newsletter from '../components/home/Newsletter.astro';
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+>
+  <HeroDreamFinder />
+  <ExploreCountries />
+  <FeaturedUniversities />
+  <ScholarshipHub />
+  <AdmissionsRoadmaps />
+  <VisaResources />
+  <CostPlanning />
+  <SuccessStories />
+  <LatestGuides />
+  <Newsletter />
+</BaseLayout>

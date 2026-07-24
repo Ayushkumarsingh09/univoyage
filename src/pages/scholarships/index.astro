@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getCategoryLabel } from '../../utils/seo';
+
+const category = 'scholarships';
+const articles = (await getCollection('articles', ({ data }) => !data.draft && data.category === category))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<BaseLayout
+  title="Scholarships for International Students"
+  description="Discover fully funded scholarships, merit awards, and government funding opportunities for studying abroad."
+>
+  <div class="bg-brand-navy text-white">
+    <div class="container-main section-padding">
+      <h1 class="font-display text-4xl font-bold md:text-5xl">Scholarship Hub</h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/70">Find funding to make your dream university achievable. Explore merit, need-based, and government scholarships worldwide.</p>
+      <a href="/tools/scholarship-finder" class="btn-primary mt-8 inline-flex">Scholarship Finder Tool</a>
+    </div>
+  </div>
+
+  <div class="container-main section-padding">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => (
+        <a href={`/guides/${article.slug}`} class="card-hover">
+          <span class="badge bg-brand-gold/10 text-brand-gold">{getCategoryLabel(article.data.category)}</span>
+          <h2 class="mt-3 font-display text-lg font-semibold text-brand-navy">{article.data.title}</h2>
+          <p class="mt-2 text-sm text-brand-slate line-clamp-2">{article.data.description}</p>
+        </a>
+      ))}
+    </div>
+    <p class="mt-8 text-center text-sm text-brand-slate">
+      <a href="/scholarship-disclaimer" class="text-brand-teal hover:underline">Scholarship Disclaimer</a>
+    </p>
+  </div>
+</BaseLayout>

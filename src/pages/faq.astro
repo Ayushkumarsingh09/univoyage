@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  { q: 'How do I choose the right country to study abroad?', a: 'Consider factors like tuition costs, language requirements, post-study work opportunities, visa policies, and cultural fit. Use our Country Comparison Tool and country guides to evaluate options.' },
+  { q: 'When should I start my university application?', a: 'Start 12–18 months before your intended enrollment. This gives time for standardized tests, document gathering, essay writing, and scholarship applications.' },
+  { q: 'Are scholarships available for international students?', a: 'Yes. Many universities, governments, and organizations offer merit-based and need-based scholarships. Browse our Scholarship Hub and use the Scholarship Finder tool.' },
+  { q: 'What English tests do universities accept?', a: 'Most accept IELTS, TOEFL, or PTE Academic. Minimum scores vary by university and program. Use our IELTS Score Converter to compare requirements.' },
+  { q: 'How accurate is the information on UniVoyage?', a: 'We follow a rigorous editorial process with expert review and regular updates. Always verify visa requirements and deadlines with official government and university sources.' },
+  { q: 'Is UniVoyage free to use?', a: 'Yes. All guides, tools, and resources on UniVoyage are completely free for students.' },
+];
+---
+
+<BaseLayout title="Frequently Asked Questions" description="Answers to common questions about studying abroad, university admissions, scholarships, and visas.">
+  <div class="container-main py-8 md:py-12">
+    <h1 class="font-display text-4xl font-bold text-brand-navy">FAQ</h1>
+    <p class="mt-4 max-w-2xl text-lg text-brand-slate">Find answers to the most common questions about studying abroad.</p>
+    <div class="mt-10 max-w-3xl space-y-4">
+      {faqs.map((faq) => (
+        <details class="card">
+          <summary class="cursor-pointer font-display font-semibold text-brand-navy">{faq.q}</summary>
+          <p class="mt-3 text-brand-slate">{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  })} />
+</BaseLayout>

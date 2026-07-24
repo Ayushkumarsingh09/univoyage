@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search" description="Search universities, countries, scholarships, guides, and tools on UniVoyage.">
+  <div class="container-main py-8 md:py-12">
+    <h1 class="font-display text-3xl font-bold text-brand-navy md:text-4xl">Search</h1>
+    <form id="search-form" class="mt-6 flex gap-3" role="search">
+      <label for="search-input" class="sr-only">Search</label>
+      <input id="search-input" type="search" name="q" class="input-field flex-1" placeholder="Search guides, universities, scholarships..." autofocus />
+      <button type="submit" class="btn-primary">Search</button>
+    </form>
+    <div id="search-results" class="mt-8 space-y-4" aria-live="polite"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  let index: { title: string; description: string; url: string; category: string; tags: string[] }[] = [];
+
+  async function loadIndex() {
+    try {
+      const res = await fetch('/search-index.json');
+      index = await res.json();
+    } catch { index = []; }
+  }
+
+  function search(query: string) {
+    const q = query.toLowerCase().trim();
+    if (!q) return [];
+    return index.filter((item) =>
+      item.title.toLowerCase().includes(q) ||
+      item.description.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.tags?.some((t) => t.toLowerCase().includes(q))
+    ).slice(0, 20);
+  }
+
+  function render(results: typeof index) {
+    const el = document.getElementById('search-results');
+    if (!el) return;
+    el.innerHTML = results.length
+      ? results.map((r) => `<a href="${r.url}" class="card-hover block"><h2 class="font-display font-semibold text-brand-navy">${r.title}</h2><p class="mt-1 text-sm text-brand-slate">${r.description}</p></a>`).join('')
+      : '<p class="text-brand-slate">No results found. Try different keywords.</p>';
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  if (input && initialQ) input.value = initialQ;
+
+  loadIndex().then(() => { if (initialQ) render(search(initialQ)); });
+
+  document.getElementById('search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input?.value || '';
+    history.replaceState(null, '', `?q=${encodeURIComponent(q)}`);
+    render(search(q));
+  });
+
+  input?.addEventListener('input', () => render(search(input.value)));
+</script>
