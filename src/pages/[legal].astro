@@ -1,0 +1,24 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { legalPages } from '../data/legal';
+
+export function getStaticPaths() {
+  return Object.keys(legalPages).map((slug) => ({ params: { legal: slug } }));
+}
+
+const { legal } = Astro.params;
+const page = legalPages[legal!];
+---
+
+<ArticleLayout title={page.title} description={page.description} breadcrumbs={[{ label: 'Home', href: '/' }, { label: page.title }]}>
+  <div class="max-w-3xl">
+    <h1 class="font-display text-3xl font-bold text-brand-navy md:text-4xl">{page.title}</h1>
+    <p class="mt-2 text-sm text-brand-slate">Last Updated: June 1, 2025</p>
+    {page.sections.map((section) => (
+      <section class="mt-8">
+        <h2 class="font-display text-xl font-bold text-brand-navy">{section.heading}</h2>
+        {section.paragraphs.map((p) => <p class="mt-3 text-brand-slate">{p}</p>)}
+      </section>
+    ))}
+  </div>
+</ArticleLayout>
