@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { authors } from '../data/authors';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="About UniVoyage" description="Learn about UniVoyage — the trusted global university admissions platform helping students achieve their study abroad dreams.">
+  <div class="bg-brand-navy text-white">
+    <div class="container-main section-padding">
+      <h1 class="font-display text-4xl font-bold md:text-5xl">About {SITE.name}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/70">Empowering students worldwide to discover, plan, and achieve their global education goals.</p>
+    </div>
+  </div>
+
+  <div class="container-main section-padding">
+    <div class="mx-auto max-w-3xl space-y-8">
+      <section>
+        <h2 class="font-display text-2xl font-bold text-brand-navy">Our Mission</h2>
+        <p class="mt-4 text-brand-slate">We believe every student deserves access to world-class education. {SITE.name} provides trusted, comprehensive resources to help you navigate the complex journey of international university admissions — from country selection to visa approval.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-brand-navy">What We Offer</h2>
+        <ul class="mt-4 space-y-2 text-brand-slate">
+          <li>• Expert-written guides for 150+ countries</li>
+          <li>• University profiles with admissions data</li>
+          <li>• Scholarship and financial aid resources</li>
+          <li>• Interactive planning tools</li>
+          <li>• Student visa guidance</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-brand-navy">Our Team</h2>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          {authors.map((author) => (
+            <a href={`/authors/${author.slug}`} class="card-hover flex items-start gap-4">
+              <img src={author.image} alt="" width="64" height="64" class="h-16 w-16 rounded-full object-cover" loading="lazy" />
+              <div>
+                <h3 class="font-display font-semibold text-brand-navy">{author.name}</h3>
+                <p class="text-sm text-brand-teal">{author.role}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

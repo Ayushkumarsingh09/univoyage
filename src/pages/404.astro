@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="The page you're looking for doesn't exist." noindex={true}>
+  <div class="container-main flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+    <div class="text-8xl font-display font-bold text-brand-teal/20">404</div>
+    <h1 class="mt-4 font-display text-3xl font-bold text-brand-navy">Page Not Found</h1>
+    <p class="mt-4 max-w-md text-brand-slate">The page you're looking for doesn't exist or has been moved.</p>
+    <div class="mt-8 flex gap-4">
+      <a href="/" class="btn-primary">Go Home</a>
+      <a href="/search" class="btn-secondary">Search</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { countries } from '../../data/countries';
+import { getCollection } from 'astro:content';
+import { getCategoryLabel } from '../../utils/seo';
+
+export async function getStaticPaths() {
+  return countries.map((c) => ({ params: { slug: c.slug }, props: { country: c } }));
+}
+
+const { country } = Astro.props;
+const articles = await getCollection('articles', ({ data }) => !data.draft && data.country === country.name);
+const relatedGuides = articles.length > 0 ? articles : (await getCollection('articles', ({ data }) => !data.draft && data.category === 'country-guides')).slice(0, 3);
+---
+
+<BaseLayout
+  title={`Study in ${country.name} — Complete Guide`}
+  description={`Comprehensive guide to studying in ${country.name}. Learn about universities, tuition costs, visas, scholarships, and career opportunities.`}
+  image={country.image}
+>
+  <div class="relative overflow-hidden bg-brand-navy text-white">
+    <img src={country.image} alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" loading="eager" />
+    <div class="container-main relative section-padding">
+      <span class="text-5xl">{country.flag}</span>
+      <h1 class="mt-4 font-display text-4xl font-bold md:text-5xl">Study in {country.name}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/70">{country.region} · {country.students} international students</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <div class="rounded-xl bg-white/10 px-4 py-3 backdrop-blur-sm">
+          <div class="text-xs text-white/60">Avg. Tuition</div>
+          <div class="font-semibold">{country.avgTuition}</div>
+        </div>
+        <div class="rounded-xl bg-white/10 px-4 py-3 backdrop-blur-sm">
+          <div class="text-xs text-white/60">Living Costs</div>
+          <div class="font-semibold">{country.livingCost}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-main section-padding">
+    <div class="grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-8">
+        <section>
+          <h2 class="font-display text-2xl font-bold text-brand-navy">Top Universities</h2>
+          <ul class="mt-4 space-y-2">
+            {country.topUniversities.map((u) => (
+              <li class="text-brand-slate">• {u}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-brand-navy">Quick Links</h2>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <a href={`/guides/study-in-${country.slug}`} class="card-hover">Complete Country Guide</a>
+            <a href="/scholarships" class="card-hover">Scholarships in {country.name}</a>
+            <a href="/student-visas" class="card-hover">Visa Requirements</a>
+            <a href="/study-costs" class="card-hover">Cost of Studying</a>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="sticky top-24 space-y-6">
+          <div class="card">
+            <h3 class="font-display font-semibold text-brand-navy">Plan Your Journey</h3>
+            <div class="mt-4 space-y-2">
+              <a href="/tools/admission-timeline" class="btn-primary w-full text-center text-sm">Timeline Planner</a>
+              <a href="/tools/tuition-calculator" class="btn-secondary w-full text-center text-sm">Cost Calculator</a>
+            </div>
+          </div>
+
+          {relatedGuides.length > 0 && (
+            <div class="card">
+              <h3 class="font-display font-semibold text-brand-navy">Related Guides</h3>
+              <ul class="mt-4 space-y-3">
+                {relatedGuides.slice(0, 4).map((a) => (
+                  <li>
+                    <a href={`/guides/${a.slug}`} class="text-sm text-brand-slate hover:text-brand-teal">{a.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

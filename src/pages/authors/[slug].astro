@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { authors } from '../../data/authors';
+
+export async function getStaticPaths() {
+  return authors.map((a) => ({ params: { slug: a.slug }, props: { author: a } }));
+}
+
+const { author } = Astro.props;
+---
+
+<BaseLayout title={`${author.name} — Author`} description={author.bio}>
+  <div class="container-main py-8 md:py-12">
+    <div class="mx-auto max-w-2xl text-center">
+      <img src={author.image} alt="" width="120" height="120" class="mx-auto h-30 w-30 rounded-full object-cover" loading="eager" />
+      <h1 class="mt-6 font-display text-3xl font-bold text-brand-navy">{author.name}</h1>
+      <p class="mt-2 text-brand-teal font-medium">{author.role}</p>
+      <p class="mt-6 text-brand-slate">{author.bio}</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2">
+        {author.expertise.map((e) => (
+          <span class="badge bg-brand-mist text-brand-navy">{e}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: author.name,
+  jobTitle: author.role,
+  description: author.bio,
+  image: author.image,
+})} />

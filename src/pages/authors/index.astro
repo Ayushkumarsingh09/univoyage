@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { authors } from '../../data/authors';
+---
+
+<BaseLayout title="Our Authors & Experts" description="Meet the admissions advisors and education experts behind UniVoyage's trusted content.">
+  <div class="container-main section-padding">
+    <h1 class="font-display text-4xl font-bold text-brand-navy">Authors & Experts</h1>
+    <p class="mt-4 max-w-2xl text-lg text-brand-slate">Our content is written and reviewed by experienced admissions professionals and international education consultants.</p>
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {authors.map((author) => (
+        <a href={`/authors/${author.slug}`} class="card-hover text-center">
+          <img src={author.image} alt="" width="80" height="80" class="mx-auto h-20 w-20 rounded-full object-cover" loading="lazy" />
+          <h2 class="mt-4 font-display text-xl font-semibold text-brand-navy">{author.name}</h2>
+          <p class="text-sm text-brand-teal">{author.role}</p>
+          <p class="mt-2 text-sm text-brand-slate line-clamp-3">{author.bio}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
