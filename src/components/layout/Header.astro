@@ -1,0 +1,80 @@
+---
+const navItems = [
+  { label: 'Countries', href: '/countries' },
+  { label: 'Universities', href: '/universities' },
+  { label: 'Scholarships', href: '/scholarships' },
+  { label: 'Visas', href: '/student-visas' },
+  { label: 'Programs', href: '/programs' },
+  { label: 'Tools', href: '/tools' },
+  { label: 'Guides', href: '/admissions-guides' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-brand-navy/5 bg-white/95 backdrop-blur-md">
+  <div class="container-main">
+    <div class="flex h-16 items-center justify-between md:h-18">
+      <a href="/" class="flex items-center gap-2 transition-opacity hover:opacity-80" aria-label="UniVoyage Home">
+        <img src="/logo.svg" alt="" width="140" height="34" class="h-8 w-auto" loading="eager" />
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'btn-ghost text-sm',
+              currentPath.startsWith(item.href) && 'bg-brand-mist text-brand-navy',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="/search" class="btn-ghost" aria-label="Search">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </a>
+        <a href="/tools/admission-timeline" class="btn-primary text-sm">Plan Your Journey</a>
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        class="btn-ghost lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-brand-navy/5 bg-white lg:hidden" role="navigation" aria-label="Mobile navigation">
+    <div class="container-main space-y-1 py-4">
+      {navItems.map((item) => (
+        <a href={item.href} class="block rounded-xl px-4 py-3 font-display font-medium text-brand-navy hover:bg-brand-mist">
+          {item.label}
+        </a>
+      ))}
+      <a href="/search" class="block rounded-xl px-4 py-3 font-display font-medium text-brand-navy hover:bg-brand-mist">Search</a>
+      <a href="/tools/admission-timeline" class="btn-primary mt-2 w-full text-center">Plan Your Journey</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('hidden');
+  });
+</script>

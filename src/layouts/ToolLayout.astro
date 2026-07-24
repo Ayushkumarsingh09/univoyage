@@ -1,0 +1,46 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import { tools } from '../data/tools';
+
+interface Props {
+  title: string;
+  description: string;
+  toolSlug: string;
+}
+
+const { title, description, toolSlug } = Astro.props;
+const tool = tools.find((t) => t.slug === toolSlug);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container-main py-8 md:py-12">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Tools', href: '/tools' },
+      { label: title },
+    ]} />
+
+    <header class="mb-8 max-w-3xl">
+      <span class="badge bg-brand-teal/10 text-brand-teal-dark">{tool?.category || 'Tool'}</span>
+      <h1 class="mt-4 font-display text-3xl font-bold text-brand-navy md:text-4xl">{title}</h1>
+      <p class="mt-4 text-lg text-brand-slate">{description}</p>
+    </header>
+
+    <div class="max-w-3xl">
+      <slot />
+    </div>
+
+    <section class="mt-12 rounded-2xl border border-brand-navy/5 bg-brand-mist p-8">
+      <h2 class="font-display text-xl font-bold text-brand-navy">Related Tools</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        {tools.filter((t) => t.slug !== toolSlug).slice(0, 4).map((t) => (
+          <a href={`/tools/${t.slug}`} class="card-hover flex items-center gap-3 p-4">
+            <span class="text-xl">{t.icon}</span>
+            <span class="font-display font-medium text-brand-navy">{t.name}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

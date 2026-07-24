@@ -1,0 +1,18 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import type { SEOProps } from '../utils/seo';
+
+interface Props extends SEOProps {
+  breadcrumbs?: { label: string; href?: string }[];
+}
+
+const { breadcrumbs, ...seo } = Astro.props;
+---
+
+<BaseLayout {...seo}>
+  <article class="container-main py-8 md:py-12">
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+    <slot />
+  </article>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+const visas = [
+  { country: 'United States', slug: 'f-1-student-visa-usa', type: 'F-1 Visa', processing: '2–8 weeks' },
+  { country: 'Canada', slug: 'study-permit-canada', type: 'Study Permit', processing: '4–12 weeks' },
+  { country: 'United Kingdom', slug: 'uk-student-visa-tier-4', type: 'Student Visa', processing: '3–8 weeks' },
+  { country: 'Australia', slug: 'australia-student-visa-500', type: 'Subclass 500', processing: '4–6 weeks' },
+  { country: 'Germany', slug: 'germany-student-visa', type: 'National Visa', processing: '6–12 weeks' },
+];
+---
+
+<section class="section-padding bg-brand-mist" aria-labelledby="visa-heading">
+  <div class="container-main">
+    <div class="text-center">
+      <h2 id="visa-heading" class="section-title">Student Visa Resources</h2>
+      <p class="section-subtitle mx-auto">Country-specific visa guidance with step-by-step application processes. Always verify current requirements with official government sources.</p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {visas.map((v) => (
+        <a href={`/guides/${v.slug}`} class="card-hover flex items-center gap-4">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-teal/10 text-xl">🛂</div>
+          <div>
+            <h3 class="font-display font-semibold text-brand-navy">{v.country}</h3>
+            <p class="text-sm text-brand-slate">{v.type} · {v.processing}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-8 text-center text-sm text-brand-slate">
+      <a href="/visa-disclaimer" class="text-brand-teal hover:underline">Visa Disclaimer</a> — Immigration rules change frequently. Consult official embassy websites.
+    </p>
+  </div>
+</section>

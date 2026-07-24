@@ -1,0 +1,16 @@
+---
+import SafeImage from './SafeImage.astro';
+
+interface Props {
+  src: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const props = Astro.props;
+---
+
+<SafeImage {...props} />
