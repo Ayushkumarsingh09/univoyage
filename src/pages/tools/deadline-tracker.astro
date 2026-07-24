@@ -1,0 +1,55 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="Deadline Tracker" description="Track and manage university application deadlines in one place." toolSlug="deadline-tracker">
+  <div class="card space-y-4">
+    <div class="grid gap-3 sm:grid-cols-3">
+      <input type="text" id="dl-name" class="input-field" placeholder="University name" />
+      <input type="date" id="dl-date" class="input-field" />
+      <button type="button" id="dl-add" class="btn-primary">Add Deadline</button>
+    </div>
+    <div id="dl-list" class="space-y-2"></div>
+    <p class="text-xs text-brand-slate">Deadlines are saved in your browser's local storage.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  const KEY = 'univoyage-deadlines';
+  function load(): { name: string; date: string }[] {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+  }
+  function save(items: { name: string; date: string }[]) {
+    localStorage.setItem(KEY, JSON.stringify(items));
+  }
+  function render() {
+    const items = load().sort((a, b) => a.date.localeCompare(b.date));
+    const list = document.getElementById('dl-list');
+    if (!list) return;
+    list.innerHTML = items.length ? items.map((item, i) => {
+      const d = new Date(item.date);
+      const days = Math.ceil((d.getTime() - Date.now()) / 86400000);
+      const urgency = days < 30 ? 'text-brand-coral' : days < 90 ? 'text-brand-gold' : 'text-brand-teal';
+      return `<div class="flex items-center justify-between rounded-xl border p-4"><div><strong>${item.name}</strong><br><span class="text-sm text-brand-slate">${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span></div><div class="flex items-center gap-3"><span class="text-sm font-semibold ${urgency}">${days > 0 ? days + ' days left' : 'Passed'}</span><button data-index="${i}" class="dl-remove text-brand-slate hover:text-brand-coral text-sm">Remove</button></div></div>`;
+    }).join('') : '<p class="text-brand-slate text-sm">No deadlines added yet.</p>';
+    list.querySelectorAll('.dl-remove').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const items = load();
+        items.splice(parseInt((btn as HTMLElement).dataset.index || '0'), 1);
+        save(items);
+        render();
+      });
+    });
+  }
+  document.getElementById('dl-add')?.addEventListener('click', () => {
+    const name = (document.getElementById('dl-name') as HTMLInputElement).value.trim();
+    const date = (document.getElementById('dl-date') as HTMLInputElement).value;
+    if (!name || !date) return;
+    const items = load();
+    items.push({ name, date });
+    save(items);
+    (document.getElementById('dl-name') as HTMLInputElement).value = '';
+    render();
+  });
+  render();
+</script>

@@ -1,0 +1,87 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout
+  title="GPA Calculator"
+  description="Calculate your Grade Point Average on a 4.0 scale from course grades and credit hours."
+  toolSlug="gpa-calculator"
+>
+  <div class="card">
+    <div id="gpa-courses" class="space-y-4">
+      <div class="gpa-row grid gap-3 sm:grid-cols-3">
+        <div>
+          <label class="label-field">Course Name</label>
+          <input type="text" class="input-field course-name" placeholder="e.g. Calculus I" />
+        </div>
+        <div>
+          <label class="label-field">Grade</label>
+          <select class="input-field course-grade">
+            <option value="4">A (4.0)</option>
+            <option value="3.7">A- (3.7)</option>
+            <option value="3.3">B+ (3.3)</option>
+            <option value="3">B (3.0)</option>
+            <option value="2.7">B- (2.7)</option>
+            <option value="2.3">C+ (2.3)</option>
+            <option value="2">C (2.0)</option>
+            <option value="1.7">C- (1.7)</option>
+            <option value="1.3">D+ (1.3)</option>
+            <option value="1">D (1.0)</option>
+            <option value="0">F (0.0)</option>
+          </select>
+        </div>
+        <div>
+          <label class="label-field">Credits</label>
+          <input type="number" class="input-field course-credits" min="1" max="10" value="3" />
+        </div>
+      </div>
+    </div>
+    <button type="button" id="add-course" class="btn-secondary mt-4 text-sm">+ Add Course</button>
+    <div id="gpa-result" class="mt-6 rounded-xl bg-brand-teal/10 p-6 text-center hidden">
+      <div class="text-sm text-brand-slate">Your GPA</div>
+      <div class="font-display text-4xl font-bold text-brand-teal" id="gpa-value">0.00</div>
+      <div class="mt-2 text-sm text-brand-slate" id="gpa-details"></div>
+    </div>
+  </div>
+
+  <section class="mt-8 prose-article">
+    <h2>How GPA is Calculated</h2>
+    <p>GPA (Grade Point Average) is calculated by multiplying each course grade point by its credit hours, summing these values, and dividing by total credit hours.</p>
+    <h3>FAQs</h3>
+    <details class="rounded-xl border p-4"><summary class="font-semibold cursor-pointer">What is a good GPA for university admissions?</summary><p class="mt-2 text-brand-slate">Top universities typically expect 3.5+ GPA. Competitive programs may require 3.7–4.0.</p></details>
+    <details class="rounded-xl border p-4 mt-2"><summary class="font-semibold cursor-pointer">Do universities recalculate international GPAs?</summary><p class="mt-2 text-brand-slate">Yes, most universities evaluate transcripts using their own conversion scales or credential evaluation services.</p></details>
+  </section>
+</ToolLayout>
+
+<script>
+  function calcGPA() {
+    const rows = document.querySelectorAll('.gpa-row');
+    let totalPoints = 0, totalCredits = 0;
+    rows.forEach((row) => {
+      const grade = parseFloat((row.querySelector('.course-grade') as HTMLSelectElement).value);
+      const credits = parseFloat((row.querySelector('.course-credits') as HTMLInputElement).value) || 0;
+      totalPoints += grade * credits;
+      totalCredits += credits;
+    });
+    const gpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
+    const result = document.getElementById('gpa-result');
+    const value = document.getElementById('gpa-value');
+    const details = document.getElementById('gpa-details');
+    if (result && value && details) {
+      result.classList.remove('hidden');
+      value.textContent = gpa.toFixed(2);
+      details.textContent = `${totalCredits} total credits across ${rows.length} courses`;
+    }
+  }
+
+  document.getElementById('gpa-courses')?.addEventListener('input', calcGPA);
+  document.getElementById('add-course')?.addEventListener('click', () => {
+    const container = document.getElementById('gpa-courses');
+    const first = container?.querySelector('.gpa-row');
+    if (first && container) {
+      container.appendChild(first.cloneNode(true));
+      calcGPA();
+    }
+  });
+  calcGPA();
+</script>

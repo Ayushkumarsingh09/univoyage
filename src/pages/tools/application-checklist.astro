@@ -1,0 +1,42 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="Application Checklist Generator" description="Generate a personalized checklist for your university applications." toolSlug="application-checklist">
+  <div class="card space-y-4">
+    <div>
+      <label class="label-field" for="check-level">Degree Level</label>
+      <select id="check-level" class="input-field">
+        <option value="undergrad">Undergraduate</option>
+        <option value="masters">Master's</option>
+        <option value="phd">PhD</option>
+      </select>
+    </div>
+    <div>
+      <label class="label-field" for="check-count">Number of Universities</label>
+      <input type="number" id="check-count" class="input-field" min="1" max="20" value="5" />
+    </div>
+    <button type="button" id="check-generate" class="btn-primary w-full">Generate Checklist</button>
+    <div id="check-output" class="space-y-2 hidden"></div>
+  </div>
+</ToolLayout>
+
+<script>
+  const items = {
+    undergrad: ['Official transcripts', 'SAT/ACT scores', 'IELTS/TOEFL scores', 'Personal statement', '2-3 recommendation letters', 'Extracurricular resume', 'Financial documents', 'Passport copy', 'Application fee payment'],
+    masters: ['Official transcripts', 'GRE/GMAT scores', 'IELTS/TOEFL scores', 'Statement of purpose', '3 recommendation letters', 'CV/Resume', 'Portfolio (if applicable)', 'Financial documents', 'Research proposal (PhD)'],
+    phd: ['Official transcripts', 'GRE scores', 'IELTS/TOEFL scores', 'Research proposal', 'Statement of purpose', '3 academic references', 'Publications list', 'CV/Resume', 'Contact potential supervisors'],
+  };
+
+  document.getElementById('check-generate')?.addEventListener('click', () => {
+    const level = (document.getElementById('check-level') as HTMLSelectElement).value as keyof typeof items;
+    const count = (document.getElementById('check-count') as HTMLInputElement).value;
+    const list = items[level] || items.undergrad;
+    const output = document.getElementById('check-output');
+    if (output) {
+      output.classList.remove('hidden');
+      output.innerHTML = `<p class="text-sm text-brand-slate mb-4">Checklist for ${count} universities (${level})</p>` +
+        list.map((item, i) => `<label class="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-brand-mist"><input type="checkbox" class="h-4 w-4 accent-brand-teal" /><span>${item}</span></label>`).join('');
+    }
+  });
+</script>

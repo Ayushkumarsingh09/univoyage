@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { countries } from '../data/countries';
+import { universities } from '../data/universities';
+import { tools } from '../data/tools';
+---
+
+<BaseLayout title="Sitemap" description="Complete sitemap of all pages on UniVoyage.">
+  <div class="container-main py-8 md:py-12">
+    <h1 class="font-display text-3xl font-bold text-brand-navy">Sitemap</h1>
+    <div class="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <section>
+        <h2 class="font-display font-semibold text-brand-navy">Main Pages</h2>
+        <ul class="mt-3 space-y-1 text-sm text-brand-slate">
+          {['/', '/about', '/contact', '/faq', '/search', '/authors'].map((p) => (
+            <li><a href={p} class="hover:text-brand-teal">{p}</a></li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2 class="font-display font-semibold text-brand-navy">Countries</h2>
+        <ul class="mt-3 space-y-1 text-sm text-brand-slate">
+          {countries.map((c) => <li><a href={`/countries/${c.slug}`} class="hover:text-brand-teal">{c.name}</a></li>)}
+        </ul>
+      </section>
+      <section>
+        <h2 class="font-display font-semibold text-brand-navy">Universities</h2>
+        <ul class="mt-3 space-y-1 text-sm text-brand-slate">
+          {universities.map((u) => <li><a href={`/universities/${u.slug}`} class="hover:text-brand-teal">{u.name}</a></li>)}
+        </ul>
+      </section>
+      <section>
+        <h2 class="font-display font-semibold text-brand-navy">Tools</h2>
+        <ul class="mt-3 space-y-1 text-sm text-brand-slate">
+          {tools.map((t) => <li><a href={`/tools/${t.slug}`} class="hover:text-brand-teal">{t.name}</a></li>)}
+        </ul>
+      </section>
+      <section>
+        <h2 class="font-display font-semibold text-brand-navy">Guides</h2>
+        <ul class="mt-3 space-y-1 text-sm text-brand-slate max-h-64 overflow-y-auto">
+          {(await getCollection('articles', ({ data }) => !data.draft)).map((a) => (
+            <li><a href={`/guides/${a.slug}`} class="hover:text-brand-teal">{a.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

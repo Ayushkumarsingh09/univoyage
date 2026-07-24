@@ -1,0 +1,60 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="Admission Timeline Planner" description="Build a personalized university application timeline with key milestones and deadlines." toolSlug="admission-timeline">
+  <div class="card space-y-4">
+    <div>
+      <label class="label-field" for="timeline-start">When do you plan to start?</label>
+      <input type="month" id="timeline-start" class="input-field" />
+    </div>
+    <div>
+      <label class="label-field" for="timeline-countries">Target Countries</label>
+      <select id="timeline-countries" class="input-field" multiple size="4">
+        <option value="usa" selected>United States</option>
+        <option value="uk">United Kingdom</option>
+        <option value="canada">Canada</option>
+        <option value="australia">Australia</option>
+      </select>
+      <p class="mt-1 text-xs text-brand-slate">Hold Ctrl/Cmd to select multiple</p>
+    </div>
+    <button type="button" id="timeline-generate" class="btn-primary w-full">Generate Timeline</button>
+    <div id="timeline-output" class="space-y-4 hidden"></div>
+  </div>
+</ToolLayout>
+
+<script>
+  const milestones = [
+    { months: -18, title: 'Research & Shortlist', desc: 'Explore countries, universities, and programs' },
+    { months: -15, title: 'Standardized Tests', desc: 'Register and prepare for IELTS/TOEFL, SAT/GRE' },
+    { months: -12, title: 'Take Tests', desc: 'Complete language and aptitude exams' },
+    { months: -10, title: 'Gather Documents', desc: 'Transcripts, recommendations, financial proof' },
+    { months: -8, title: 'Write Essays', desc: 'Personal statements and supplemental essays' },
+    { months: -6, title: 'Submit Applications', desc: 'Apply before university deadlines' },
+    { months: -4, title: 'Scholarship Applications', desc: 'Apply for funding opportunities' },
+    { months: -2, title: 'Visa Application', desc: 'Apply for student visa after acceptance' },
+    { months: -1, title: 'Pre-Departure', desc: 'Accommodation, flights, orientation' },
+  ];
+
+  document.getElementById('timeline-generate')?.addEventListener('click', () => {
+    const input = (document.getElementById('timeline-start') as HTMLInputElement).value;
+    if (!input) { alert('Please select your planned start date'); return; }
+    const start = new Date(input + '-01');
+    const output = document.getElementById('timeline-output');
+    if (!output) return;
+    output.classList.remove('hidden');
+    output.innerHTML = milestones.map((m) => {
+      const d = new Date(start);
+      d.setMonth(d.getMonth() + m.months);
+      return `<div class="flex gap-4 rounded-xl border p-4"><div class="shrink-0 text-center"><div class="font-display text-sm font-bold text-brand-teal">${d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</div></div><div><strong class="text-brand-navy">${m.title}</strong><p class="text-sm text-brand-slate">${m.desc}</p></div></div>`;
+    }).join('');
+  });
+
+  const el = document.getElementById('timeline-start') as HTMLInputElement;
+  if (el) {
+    const d = new Date();
+    d.setFullYear(d.getFullYear() + 1);
+    d.setMonth(8);
+    el.value = `${d.getFullYear()}-09`;
+  }
+</script>

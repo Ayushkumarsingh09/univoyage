@@ -1,0 +1,43 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { countries } from '../../data/countries';
+---
+
+<ToolLayout title="Country Comparison Tool" description="Compare study destinations across tuition, living costs, and student populations." toolSlug="country-comparison">
+  <div class="card space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="label-field" for="country-a">Country A</label>
+        <select id="country-a" class="input-field">
+          {countries.map((c) => <option value={c.slug}>{c.name}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="label-field" for="country-b">Country B</label>
+        <select id="country-b" class="input-field">
+          {countries.map((c, i) => <option value={c.slug} selected={i === 1}>{c.name}</option>)}
+        </select>
+      </div>
+    </div>
+    <div id="country-compare" class="overflow-x-auto"></div>
+  </div>
+</ToolLayout>
+
+<script define:vars={{ countries }}>
+  function compare() {
+    const a = countries.find((c) => c.slug === document.getElementById('country-a').value);
+    const b = countries.find((c) => c.slug === document.getElementById('country-b').value);
+    if (!a || !b) return;
+    const rows = [
+      ['Region', a.region, b.region],
+      ['Intl. Students', a.students, b.students],
+      ['Avg. Tuition', a.avgTuition, b.avgTuition],
+      ['Living Costs', a.livingCost, b.livingCost],
+      ['Top University', a.topUniversities[0], b.topUniversities[0]],
+    ];
+    document.getElementById('country-compare').innerHTML = `<table class="w-full text-sm"><thead><tr class="border-b"><th class="p-3 text-left">Factor</th><th class="p-3 text-left">${a.flag} ${a.name}</th><th class="p-3 text-left">${b.flag} ${b.name}</th></tr></thead><tbody>${rows.map(([m, va, vb]) => `<tr class="border-b"><td class="p-3 font-medium text-brand-slate">${m}</td><td class="p-3">${va}</td><td class="p-3">${vb}</td></tr>`).join('')}</tbody></table>`;
+  }
+  document.getElementById('country-a')?.addEventListener('change', compare);
+  document.getElementById('country-b')?.addEventListener('change', compare);
+  compare();
+</script>

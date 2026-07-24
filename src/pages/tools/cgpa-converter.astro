@@ -1,0 +1,44 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="CGPA Converter" description="Convert CGPA between 10-point, 4-point, and percentage grading systems." toolSlug="cgpa-converter">
+  <div class="card space-y-4">
+    <div>
+      <label class="label-field" for="cgpa-value">Your CGPA</label>
+      <input type="number" id="cgpa-value" class="input-field" min="0" max="10" step="0.01" placeholder="e.g. 8.5" />
+    </div>
+    <div>
+      <label class="label-field" for="cgpa-scale">Current Scale</label>
+      <select id="cgpa-scale" class="input-field">
+        <option value="10">10-Point Scale</option>
+        <option value="4">4-Point Scale</option>
+        <option value="100">Percentage</option>
+      </select>
+    </div>
+    <div id="cgpa-results" class="grid gap-4 sm:grid-cols-3 hidden">
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">4.0 Scale</div><div class="font-display text-2xl font-bold text-brand-teal" id="out-4">—</div></div>
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">10-Point Scale</div><div class="font-display text-2xl font-bold text-brand-teal" id="out-10">—</div></div>
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">Percentage</div><div class="font-display text-2xl font-bold text-brand-teal" id="out-100">—</div></div>
+    </div>
+  </div>
+  <section class="mt-8"><h2 class="font-display text-xl font-bold text-brand-navy">Conversion Notes</h2><p class="mt-2 text-brand-slate">Conversions are approximate. Universities may use WES, ECE, or their own evaluation. Always verify with your target institution.</p></section>
+</ToolLayout>
+
+<script>
+  function convert() {
+    const val = parseFloat((document.getElementById('cgpa-value') as HTMLInputElement).value);
+    const scale = (document.getElementById('cgpa-scale') as HTMLSelectElement).value;
+    if (isNaN(val)) return;
+    let gpa4: number, gpa10: number, pct: number;
+    if (scale === '10') { gpa10 = val; gpa4 = (val / 10) * 4; pct = (val / 10) * 100; }
+    else if (scale === '4') { gpa4 = val; gpa10 = (val / 4) * 10; pct = (val / 4) * 100; }
+    else { pct = val; gpa4 = (val / 100) * 4; gpa10 = (val / 100) * 10; }
+    document.getElementById('cgpa-results')?.classList.remove('hidden');
+    (document.getElementById('out-4') as HTMLElement).textContent = gpa4.toFixed(2);
+    (document.getElementById('out-10') as HTMLElement).textContent = gpa10.toFixed(2);
+    (document.getElementById('out-100') as HTMLElement).textContent = pct.toFixed(1) + '%';
+  }
+  document.getElementById('cgpa-value')?.addEventListener('input', convert);
+  document.getElementById('cgpa-scale')?.addEventListener('change', convert);
+</script>
