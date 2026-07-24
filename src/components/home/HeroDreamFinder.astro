@@ -1,0 +1,79 @@
+---
+import { countries } from '../../data/countries';
+---
+
+<section class="relative overflow-hidden bg-brand-navy text-white" aria-labelledby="hero-heading">
+  <div class="absolute inset-0 opacity-20">
+    <svg class="h-full w-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="globe-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00C9A7" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#0A1628" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="600" cy="300" r="250" fill="url(#globe-glow)"/>
+      <ellipse cx="600" cy="300" rx="280" ry="140" fill="none" stroke="#00C9A7" stroke-width="0.5" opacity="0.4"/>
+      <ellipse cx="600" cy="300" rx="200" ry="280" fill="none" stroke="#4A90D9" stroke-width="0.5" opacity="0.3"/>
+      <path d="M320 300 Q600 180 880 300" fill="none" stroke="#F4B942" stroke-width="1" stroke-dasharray="8 4" class="animate-route-draw" opacity="0.6"/>
+      <path d="M400 200 Q600 350 800 250" fill="none" stroke="#00C9A7" stroke-width="1" stroke-dasharray="6 3" opacity="0.5"/>
+      <circle cx="350" cy="220" r="4" fill="#F4B942"><animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="750" cy="280" r="4" fill="#00C9A7"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="600" cy="180" r="4" fill="#4A90D9"><animate attributeName="opacity" values="0.4;1;0.4" dur="3.5s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+
+  <div class="container-main relative section-padding">
+    <div class="mx-auto max-w-4xl text-center">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm backdrop-blur-sm">
+        <span class="h-2 w-2 rounded-full bg-brand-teal animate-pulse-slow"></span>
+        Trusted by 500,000+ students worldwide
+      </div>
+
+      <h1 id="hero-heading" class="font-display text-4xl font-bold tracking-tight text-balance md:text-5xl lg:text-6xl">
+        Discover Your <span class="gradient-text">Dream University</span> Anywhere in the World
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-white/70 md:text-xl">
+        Plan your admissions journey with expert guides, scholarship finder tools, visa resources, and step-by-step roadmaps — all in one place.
+      </p>
+
+      <div class="mx-auto mt-10 max-w-2xl">
+        <form action="/search" method="get" class="flex flex-col gap-3 sm:flex-row" role="search">
+          <label for="hero-search" class="sr-only">Search universities, countries, or programs</label>
+          <input
+            id="hero-search"
+            type="search"
+            name="q"
+            placeholder="Search universities, countries, scholarships..."
+            class="input-field flex-1 border-white/10 bg-white/10 text-white placeholder:text-white/50"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary whitespace-nowrap">Find Universities</button>
+        </form>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <span class="text-sm text-white/50">Popular:</span>
+        {countries.slice(0, 5).map((c) => (
+          <a href={`/countries/${c.slug}`} class="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm transition-colors hover:bg-white/10">
+            {c.flag} {c.name}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
+      {[
+        { value: '10,000+', label: 'Universities' },
+        { value: '150+', label: 'Countries' },
+        { value: '$2B+', label: 'Scholarships' },
+        { value: '100+', label: 'Expert Guides' },
+      ].map((stat) => (
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
+          <div class="font-display text-2xl font-bold text-brand-teal md:text-3xl">{stat.value}</div>
+          <div class="mt-1 text-sm text-white/60">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

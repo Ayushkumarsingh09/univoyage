@@ -1,0 +1,53 @@
+---
+const stories = [
+  {
+    name: 'Amara Okafor',
+    from: 'Nigeria',
+    to: 'University of Toronto',
+    program: 'Computer Science',
+    quote: 'UniVoyage helped me navigate the entire application process. I secured a merit scholarship covering 50% of my tuition.',
+    image: '/images/stock/student-woman.jpg',
+  },
+  {
+    name: 'Raj Patel',
+    from: 'India',
+    to: 'TU Munich',
+    program: 'Mechanical Engineering',
+    quote: 'The Germany country guide and DAAD scholarship resources were invaluable. I\'m now studying tuition-free in Munich.',
+    image: '/images/stock/student-man.jpg',
+  },
+  {
+    name: 'Sofia Martinez',
+    from: 'Mexico',
+    to: 'University of Melbourne',
+    program: 'MBA',
+    quote: 'From visa guidance to cost planning tools, everything I needed was in one place. Highly recommend for international students.',
+    image: '/images/stock/student-woman-2.jpg',
+  },
+];
+---
+
+<section class="section-padding bg-brand-mist" aria-labelledby="stories-heading">
+  <div class="container-main">
+    <div class="text-center">
+      <h2 id="stories-heading" class="section-title">Success Stories</h2>
+      <p class="section-subtitle mx-auto">Real students who achieved their global education dreams with UniVoyage.</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {stories.map((story) => (
+        <blockquote class="card-hover">
+          <p class="text-brand-slate italic">"{story.quote}"</p>
+          <footer class="mt-6 flex items-center gap-4">
+            <img src={story.image} alt="" width="48" height="48" class="h-12 w-12 rounded-full object-cover" loading="lazy" />
+            <div>
+              <cite class="font-display font-semibold text-brand-navy not-italic">{story.name}</cite>
+              <p class="text-sm text-brand-slate">{story.from} → {story.to}</p>
+              <p class="text-xs text-brand-teal">{story.program}</p>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>

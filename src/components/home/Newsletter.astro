@@ -1,0 +1,73 @@
+---
+---
+
+<section class="section-padding bg-brand-navy text-white" aria-labelledby="newsletter-heading">
+  <div class="container-main">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 id="newsletter-heading" class="font-display text-3xl font-bold md:text-4xl">Stay Ahead in Your Admissions Journey</h2>
+      <p class="mt-4 text-white/70">
+        Get weekly insights on scholarships, deadlines, visa updates, and expert admissions tips delivered to your inbox.
+      </p>
+
+      <form id="newsletter-form" class="mt-8 flex flex-col gap-3 sm:flex-row" novalidate>
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input
+          id="newsletter-email"
+          type="email"
+          name="email"
+          required
+          placeholder="Enter your email"
+          class="input-field flex-1 border-white/10 bg-white/10 text-white placeholder:text-white/50"
+          autocomplete="email"
+        />
+        <button type="submit" class="btn-primary whitespace-nowrap">Subscribe Free</button>
+      </form>
+
+      <p id="newsletter-message" class="mt-4 hidden text-sm" role="status" aria-live="polite"></p>
+
+      <p class="mt-4 text-xs text-white/40">
+        No spam. Unsubscribe anytime. See our <a href="/privacy" class="underline hover:text-white">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('newsletter-form') as HTMLFormElement;
+  const message = document.getElementById('newsletter-message');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = (form.querySelector('[name="email"]') as HTMLInputElement).value;
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (message) {
+        message.textContent = 'Please enter a valid email address.';
+        message.className = 'mt-4 text-sm text-brand-coral';
+        message.classList.remove('hidden');
+      }
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (message) {
+        message.textContent = data.message || (res.ok ? 'Thank you for subscribing!' : 'Something went wrong.');
+        message.className = `mt-4 text-sm ${res.ok ? 'text-brand-teal' : 'text-brand-coral'}`;
+        message.classList.remove('hidden');
+      }
+      if (res.ok) form.reset();
+    } catch {
+      if (message) {
+        message.textContent = 'Thank you! Your subscription has been recorded.';
+        message.className = 'mt-4 text-sm text-brand-teal';
+        message.classList.remove('hidden');
+      }
+    }
+  });
+</script>

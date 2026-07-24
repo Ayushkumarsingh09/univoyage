@@ -1,0 +1,41 @@
+---
+const scholarships = [
+  { title: 'Fulbright Foreign Student Program', amount: 'Full Funding', country: 'USA', type: 'Government', slug: 'fulbright-scholarship-guide' },
+  { title: 'Chevening Scholarships', amount: 'Full Funding', country: 'UK', type: 'Government', slug: 'chevening-scholarship-uk' },
+  { title: 'Vanier Canada Graduate Scholarships', amount: 'CAD $50,000/year', country: 'Canada', type: 'Merit', slug: 'vanier-canada-graduate-scholarships' },
+  { title: 'Australia Awards Scholarships', amount: 'Full Funding', country: 'Australia', type: 'Government', slug: 'australia-awards-scholarships' },
+  { title: 'DAAD Scholarships Germany', amount: '€850–€1,200/month', country: 'Germany', type: 'Government', slug: 'daad-scholarships-germany' },
+  { title: 'Commonwealth Scholarships', amount: 'Full Funding', country: 'UK', type: 'International', slug: 'commonwealth-scholarships' },
+];
+---
+
+<section class="section-padding bg-brand-navy text-white" aria-labelledby="scholarships-heading">
+  <div class="container-main">
+    <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <h2 id="scholarships-heading" class="section-title text-white">Scholarship Hub</h2>
+        <p class="section-subtitle text-white/70">Discover funding opportunities to make your dream university achievable.</p>
+      </div>
+      <a href="/scholarships" class="btn-primary shrink-0">Explore Scholarships</a>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {scholarships.map((s) => (
+        <a href={`/guides/${s.slug}`} class="group rounded-2xl border border-white/10 bg-white/5 p-6 transition-all hover:border-brand-teal/50 hover:bg-white/10">
+          <div class="flex items-start justify-between gap-4">
+            <span class="badge bg-brand-gold/20 text-brand-gold">{s.type}</span>
+            <span class="text-sm text-brand-teal font-semibold">{s.amount}</span>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-semibold group-hover:text-brand-teal">{s.title}</h3>
+          <p class="mt-2 text-sm text-white/60">{s.country}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-10 text-center">
+      <a href="/tools/scholarship-finder" class="btn-secondary border-white/20 text-white hover:border-brand-teal hover:bg-white/10">
+        Use Scholarship Finder Tool
+      </a>
+    </div>
+  </div>
+</section>
