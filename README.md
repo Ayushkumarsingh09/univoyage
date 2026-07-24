@@ -2,10 +2,10 @@
 
 > Study abroad guidance and foreign college discovery
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-0ea5e9?style=for-the-badge)](https://univoyage.com)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-0ea5e9?style=for-the-badge)](https://univoyage.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-univoyage-181717?style=for-the-badge&logo=github)](https://github.com/Ayushkumarsingh09/univoyage)
 
-**Live website:** [https://univoyage.com](https://univoyage.com)
+**Live demo:** [https://univoyage.vercel.app](https://univoyage.vercel.app)
 
 Study-abroad platform helping students explore foreign universities, applications, visas, and destination guides.
 
@@ -14,8 +14,6 @@ Study-abroad platform helping students explore foreign universities, application
 ### Homepage
 
 ![UniVoyage homepage](docs/screenshots/homepage.png)
-
-Live preview: [https://univoyage.com](https://univoyage.com)
 
 ## Highlights
 
@@ -31,22 +29,15 @@ Live preview: [https://univoyage.com](https://univoyage.com)
 |-------|------------|
 | Core | Astro, TypeScript, Tailwind CSS |
 | Author | Ayush |
-| Homepage | https://univoyage.com |
+| Live demo | https://univoyage.vercel.app |
 
 ## Quick Start
 
 ```bash
-# Clone
 git clone https://github.com/Ayushkumarsingh09/univoyage.git
 cd univoyage
-
-# Install (Node projects)
 npm install
-
-# Develop
 npm run dev
-
-# Production build
 npm run build
 ```
 
@@ -61,10 +52,10 @@ README.md
 
 ## Deployment
 
-1. Configure environment values from `.env.example` when present
-2. Build or upload according to the stack above
-3. Point DNS to your host
-4. Verify production at https://univoyage.com
+Demo hosting: **Vercel**
+
+- Live demo: https://univoyage.vercel.app
+- Source: https://github.com/Ayushkumarsingh09/univoyage
 
 ## Author
 
