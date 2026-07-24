@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { universities } from '../../data/universities';
+
+export async function getStaticPaths() {
+  return universities.map((u) => ({ params: { slug: u.slug }, props: { university: u } }));
+}
+
+const { university } = Astro.props;
+---
+
+<BaseLayout
+  title={`${university.name} — Admissions Guide`}
+  description={`Complete guide to ${university.name}: programs, acceptance rate, tuition, scholarships, deadlines, and campus life.`}
+  image={university.image}
+>
+  <div class="relative overflow-hidden bg-brand-navy text-white">
+    <img src={university.image} alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" loading="eager" />
+    <div class="container-main relative section-padding">
+      <span class="badge bg-brand-teal/20 text-brand-teal">#{university.ranking} Global Ranking</span>
+      <h1 class="mt-4 font-display text-4xl font-bold md:text-5xl">{university.name}</h1>
+      <p class="mt-4 text-lg text-white/70">{university.country} · {university.type} · Est. {university.founded}</p>
+    </div>
+  </div>
+
+  <div class="container-main section-padding">
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      {[
+        { label: 'Acceptance Rate', value: university.acceptanceRate },
+        { label: 'Tuition', value: university.tuition },
+        { label: 'Students', value: university.students },
+        { label: 'Type', value: university.type },
+      ].map((stat) => (
+        <div class="card text-center">
+          <div class="text-sm text-brand-slate">{stat.label}</div>
+          <div class="mt-1 font-display text-xl font-bold text-brand-navy">{stat.value}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-8">
+        <section>
+          <h2 class="font-display text-2xl font-bold text-brand-navy">Popular Programs</h2>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {university.programs.map((p) => (
+              <span class="badge bg-brand-mist text-brand-navy">{p}</span>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-bold text-brand-navy">Application Resources</h2>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <a href={`/guides/${university.slug}`} class="card-hover">Full University Profile</a>
+            <a href="/application-resources" class="card-hover">Application Checklist</a>
+            <a href="/scholarships" class="card-hover">Scholarships</a>
+            <a href={`/countries/${university.countrySlug}`} class="card-hover">Study in {university.country}</a>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="card sticky top-24">
+          <h3 class="font-display font-semibold text-brand-navy">Planning Tools</h3>
+          <div class="mt-4 space-y-2">
+            <a href="/tools/university-comparison" class="btn-primary w-full text-center text-sm">Compare Universities</a>
+            <a href="/tools/admission-timeline" class="btn-secondary w-full text-center text-sm">Build Timeline</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

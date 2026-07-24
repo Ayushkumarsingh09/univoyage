@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { universities } from '../../data/universities';
+---
+
+<BaseLayout
+  title="Universities Worldwide"
+  description="Explore top universities worldwide with detailed profiles, acceptance rates, tuition costs, and admissions guidance."
+>
+  <div class="bg-brand-navy text-white">
+    <div class="container-main section-padding">
+      <h1 class="font-display text-4xl font-bold md:text-5xl">Universities</h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/70">Discover world-leading institutions with comprehensive admissions guides and planning tools.</p>
+    </div>
+  </div>
+
+  <div class="container-main section-padding">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {universities.map((uni) => (
+        <a href={`/universities/${uni.slug}`} class="card-hover overflow-hidden p-0">
+          <div class="relative aspect-[16/10]">
+            <img src={uni.image} alt={uni.name} width="400" height="250" class="h-full w-full object-cover" loading="lazy" />
+            <span class="absolute left-3 top-3 badge bg-brand-navy/80 text-white">#{uni.ranking}</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-semibold text-brand-navy">{uni.name}</h2>
+            <p class="mt-1 text-sm text-brand-slate">{uni.country}</p>
+            <p class="mt-2 text-sm text-brand-slate">Acceptance: {uni.acceptanceRate} · {uni.tuition}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

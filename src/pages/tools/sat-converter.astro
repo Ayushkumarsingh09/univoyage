@@ -1,0 +1,39 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="SAT Score Converter" description="Convert SAT scores to ACT equivalents and understand score percentiles." toolSlug="sat-converter">
+  <div class="card space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div><label class="label-field" for="sat-math">SAT Math</label><input type="number" id="sat-math" class="input-field" min="200" max="800" value="700" step="10" /></div>
+      <div><label class="label-field" for="sat-erw">SAT Reading & Writing</label><input type="number" id="sat-erw" class="input-field" min="200" max="800" value="650" step="10" /></div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">SAT Total</div><div class="font-display text-2xl font-bold text-brand-teal" id="sat-total">—</div></div>
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">ACT Equivalent</div><div class="font-display text-2xl font-bold text-brand-teal" id="sat-act">—</div></div>
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">Percentile (approx.)</div><div class="font-display text-2xl font-bold text-brand-teal" id="sat-pct">—</div></div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  function convert() {
+    const math = parseInt((document.getElementById('sat-math') as HTMLInputElement).value) || 0;
+    const erw = parseInt((document.getElementById('sat-erw') as HTMLInputElement).value) || 0;
+    const total = math + erw;
+    const act = Math.round(0.037 * total + 1.5);
+    let pct = '50th';
+    if (total >= 1500) pct = '99th';
+    else if (total >= 1400) pct = '95th';
+    else if (total >= 1300) pct = '87th';
+    else if (total >= 1200) pct = '74th';
+    else if (total >= 1100) pct = '58th';
+    else if (total >= 1000) pct = '40th';
+    (document.getElementById('sat-total') as HTMLElement).textContent = String(total);
+    (document.getElementById('sat-act') as HTMLElement).textContent = String(Math.min(36, Math.max(1, act)));
+    (document.getElementById('sat-pct') as HTMLElement).textContent = pct;
+  }
+  document.getElementById('sat-math')?.addEventListener('input', convert);
+  document.getElementById('sat-erw')?.addEventListener('input', convert);
+  convert();
+</script>

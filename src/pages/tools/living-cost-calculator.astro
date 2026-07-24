@@ -1,0 +1,63 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { countries } from '../../data/countries';
+---
+
+<ToolLayout title="Living Cost Calculator" description="Estimate monthly living expenses for international students by destination." toolSlug="living-cost-calculator">
+  <div class="card space-y-4">
+    <div>
+      <label class="label-field" for="living-country">Country</label>
+      <select id="living-country" class="input-field">
+        {countries.map((c) => <option value={c.slug}>{c.name}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="label-field" for="living-city">City Type</label>
+      <select id="living-city" class="input-field">
+        <option value="1">Major City (e.g. NYC, London)</option>
+        <option value="0.8">Mid-size City</option>
+        <option value="0.6">Smaller City / Town</option>
+      </select>
+    </div>
+    <div id="living-breakdown" class="space-y-2"></div>
+    <div class="rounded-xl bg-brand-teal/10 p-6 text-center">
+      <div class="text-sm text-brand-slate">Monthly Total</div>
+      <div class="font-display text-3xl font-bold text-brand-teal" id="living-total">—</div>
+      <div class="mt-1 text-sm text-brand-slate" id="living-annual">—</div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  const baseCosts: Record<string, { housing: number; food: number; transport: number; other: number }> = {
+    usa: { housing: 1200, food: 400, transport: 150, other: 250 },
+    canada: { housing: 900, food: 350, transport: 120, other: 200 },
+    uk: { housing: 1000, food: 300, transport: 100, other: 200 },
+    australia: { housing: 1100, food: 400, transport: 130, other: 220 },
+    germany: { housing: 600, food: 250, transport: 80, other: 150 },
+    netherlands: { housing: 700, food: 280, transport: 90, other: 170 },
+    ireland: { housing: 800, food: 300, transport: 100, other: 180 },
+    singapore: { housing: 900, food: 350, transport: 80, other: 200 },
+    japan: { housing: 700, food: 300, transport: 100, other: 180 },
+    'new-zealand': { housing: 800, food: 350, transport: 110, other: 190 },
+  };
+
+  function calc() {
+    const country = (document.getElementById('living-country') as HTMLSelectElement).value;
+    const mult = parseFloat((document.getElementById('living-city') as HTMLSelectElement).value);
+    const costs = baseCosts[country] || baseCosts.usa;
+    const breakdown = document.getElementById('living-breakdown');
+    let total = 0;
+    if (breakdown) {
+      breakdown.innerHTML = Object.entries(costs).map(([k, v]) => {
+        const amt = Math.round(v * mult);
+        total += amt;
+        return `<div class="flex justify-between text-sm"><span class="capitalize text-brand-slate">${k}</span><span class="font-medium">$${amt}</span></div>`;
+      }).join('');
+    }
+    (document.getElementById('living-total') as HTMLElement).textContent = `$${total.toLocaleString()}/mo`;
+    (document.getElementById('living-annual') as HTMLElement).textContent = `~$${(total * 12).toLocaleString()}/year`;
+  }
+  ['living-country', 'living-city'].forEach((id) => document.getElementById(id)?.addEventListener('change', calc));
+  calc();
+</script>

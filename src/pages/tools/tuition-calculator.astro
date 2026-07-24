@@ -1,0 +1,62 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { countries } from '../../data/countries';
+---
+
+<ToolLayout title="Tuition Cost Calculator" description="Estimate annual tuition costs for studying abroad by country and degree level." toolSlug="tuition-calculator">
+  <div class="card space-y-4">
+    <div>
+      <label class="label-field" for="tuition-country">Country</label>
+      <select id="tuition-country" class="input-field">
+        {countries.map((c) => <option value={c.slug}>{c.name}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="label-field" for="tuition-level">Degree Level</label>
+      <select id="tuition-level" class="input-field">
+        <option value="undergrad">Undergraduate</option>
+        <option value="masters">Master's</option>
+        <option value="phd">PhD</option>
+      </select>
+    </div>
+    <div>
+      <label class="label-field" for="tuition-years">Program Duration (years)</label>
+      <input type="number" id="tuition-years" class="input-field" min="1" max="6" value="4" />
+    </div>
+    <div id="tuition-result" class="rounded-xl bg-brand-gold/10 p-6 text-center">
+      <div class="text-sm text-brand-slate">Estimated Total Tuition</div>
+      <div class="font-display text-3xl font-bold text-brand-navy" id="tuition-total">—</div>
+      <div class="mt-2 text-sm text-brand-slate" id="tuition-annual">—</div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  const estimates: Record<string, Record<string, number>> = {
+    usa: { undergrad: 35000, masters: 40000, phd: 35000 },
+    canada: { undergrad: 25000, masters: 20000, phd: 15000 },
+    uk: { undergrad: 22000, masters: 20000, phd: 18000 },
+    australia: { undergrad: 28000, masters: 25000, phd: 22000 },
+    germany: { undergrad: 1500, masters: 3000, phd: 0 },
+    netherlands: { undergrad: 12000, masters: 15000, phd: 0 },
+    ireland: { undergrad: 18000, masters: 16000, phd: 12000 },
+    singapore: { undergrad: 25000, masters: 30000, phd: 20000 },
+    japan: { undergrad: 8000, masters: 10000, phd: 8000 },
+    'new-zealand': { undergrad: 25000, masters: 22000, phd: 18000 },
+  };
+
+  function calc() {
+    const country = (document.getElementById('tuition-country') as HTMLSelectElement).value;
+    const level = (document.getElementById('tuition-level') as HTMLSelectElement).value;
+    const years = parseInt((document.getElementById('tuition-years') as HTMLInputElement).value) || 1;
+    const annual = estimates[country]?.[level] || 20000;
+    const total = annual * years;
+    (document.getElementById('tuition-total') as HTMLElement).textContent = `$${total.toLocaleString()} USD (approx.)`;
+    (document.getElementById('tuition-annual') as HTMLElement).textContent = `~$${annual.toLocaleString()}/year · ${years} years`;
+  }
+  ['tuition-country', 'tuition-level', 'tuition-years'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', calc);
+    document.getElementById(id)?.addEventListener('change', calc);
+  });
+  calc();
+</script>

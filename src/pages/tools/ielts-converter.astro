@@ -1,0 +1,46 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="IELTS Score Converter" description="Convert IELTS band scores to TOEFL, CEFR, and other English proficiency standards." toolSlug="ielts-converter">
+  <div class="card space-y-4">
+    <div>
+      <label class="label-field" for="ielts-overall">IELTS Overall Band</label>
+      <select id="ielts-overall" class="input-field">
+        {[9, 8.5, 8, 7.5, 7, 6.5, 6, 5.5, 5, 4.5, 4].map((b) => <option value={b}>{b}</option>)}
+      </select>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">TOEFL iBT</div><div class="font-display text-2xl font-bold text-brand-teal" id="ielts-toefl">—</div></div>
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">CEFR</div><div class="font-display text-2xl font-bold text-brand-teal" id="ielts-cefr">—</div></div>
+      <div class="rounded-xl bg-brand-mist p-4 text-center"><div class="text-xs text-brand-slate">PTE Academic</div><div class="font-display text-2xl font-bold text-brand-teal" id="ielts-pte">—</div></div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  const map: Record<number, { toefl: string; cefr: string; pte: string }> = {
+    9: { toefl: '118-120', cefr: 'C2', pte: '86-90' },
+    8.5: { toefl: '115-117', cefr: 'C2', pte: '83-85' },
+    8: { toefl: '110-114', cefr: 'C1', pte: '79-82' },
+    7.5: { toefl: '102-109', cefr: 'C1', pte: '73-78' },
+    7: { toefl: '94-101', cefr: 'C1', pte: '65-72' },
+    6.5: { toefl: '79-93', cefr: 'B2', pte: '58-64' },
+    6: { toefl: '60-78', cefr: 'B2', pte: '50-57' },
+    5.5: { toefl: '46-59', cefr: 'B1', pte: '42-49' },
+    5: { toefl: '35-45', cefr: 'B1', pte: '36-41' },
+    4.5: { toefl: '32-34', cefr: 'A2', pte: '30-35' },
+    4: { toefl: '0-31', cefr: 'A2', pte: '10-29' },
+  };
+  function convert() {
+    const band = parseFloat((document.getElementById('ielts-overall') as HTMLSelectElement).value);
+    const r = map[band];
+    if (r) {
+      (document.getElementById('ielts-toefl') as HTMLElement).textContent = r.toefl;
+      (document.getElementById('ielts-cefr') as HTMLElement).textContent = r.cefr;
+      (document.getElementById('ielts-pte') as HTMLElement).textContent = r.pte;
+    }
+  }
+  document.getElementById('ielts-overall')?.addEventListener('change', convert);
+  convert();
+</script>

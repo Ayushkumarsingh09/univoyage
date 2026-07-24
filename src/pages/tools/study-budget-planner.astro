@@ -1,0 +1,41 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="Study Budget Planner" description="Create a comprehensive study abroad budget including tuition, living costs, and one-time expenses." toolSlug="study-budget-planner">
+  <div class="card space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div><label class="label-field" for="budget-tuition">Annual Tuition ($)</label><input type="number" id="budget-tuition" class="input-field" value="30000" /></div>
+      <div><label class="label-field" for="budget-living">Monthly Living ($)</label><input type="number" id="budget-living" class="input-field" value="1500" /></div>
+      <div><label class="label-field" for="budget-years">Program Years</label><input type="number" id="budget-years" class="input-field" value="4" min="1" max="6" /></div>
+      <div><label class="label-field" for="budget-onetime">One-time Costs ($)</label><input type="number" id="budget-onetime" class="input-field" value="5000" placeholder="Visa, flights, setup" /></div>
+      <div><label class="label-field" for="budget-scholarship">Scholarship/Year ($)</label><input type="number" id="budget-scholarship" class="input-field" value="0" /></div>
+    </div>
+    <div class="rounded-xl bg-brand-navy p-6 text-white text-center">
+      <div class="text-sm text-white/70">Total Estimated Budget</div>
+      <div class="font-display text-4xl font-bold text-brand-teal" id="budget-total">—</div>
+      <div class="mt-2 text-sm text-white/60" id="budget-breakdown">—</div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  function calc() {
+    const tuition = parseFloat((document.getElementById('budget-tuition') as HTMLInputElement).value) || 0;
+    const living = parseFloat((document.getElementById('budget-living') as HTMLInputElement).value) || 0;
+    const years = parseInt((document.getElementById('budget-years') as HTMLInputElement).value) || 1;
+    const onetime = parseFloat((document.getElementById('budget-onetime') as HTMLInputElement).value) || 0;
+    const scholarship = parseFloat((document.getElementById('budget-scholarship') as HTMLInputElement).value) || 0;
+    const totalTuition = tuition * years;
+    const totalLiving = living * 12 * years;
+    const totalScholarship = scholarship * years;
+    const total = totalTuition + totalLiving + onetime - totalScholarship;
+    (document.getElementById('budget-total') as HTMLElement).textContent = `$${total.toLocaleString()}`;
+    (document.getElementById('budget-breakdown') as HTMLElement).textContent =
+      `Tuition: $${totalTuition.toLocaleString()} · Living: $${totalLiving.toLocaleString()} · One-time: $${onetime.toLocaleString()} · Scholarships: -$${totalScholarship.toLocaleString()}`;
+  }
+  document.querySelectorAll('#budget-tuition, #budget-living, #budget-years, #budget-onetime, #budget-scholarship').forEach((el) => {
+    el.addEventListener('input', calc);
+  });
+  calc();
+</script>

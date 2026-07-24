@@ -1,0 +1,61 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+---
+
+<ToolLayout title="Scholarship Finder" description="Match with scholarship opportunities based on your academic profile and study goals." toolSlug="scholarship-finder">
+  <div class="card space-y-4">
+    <div>
+      <label class="label-field" for="sch-country">Target Country</label>
+      <select id="sch-country" class="input-field">
+        <option value="usa">United States</option>
+        <option value="uk">United Kingdom</option>
+        <option value="canada">Canada</option>
+        <option value="australia">Australia</option>
+        <option value="germany">Germany</option>
+        <option value="any">Any Country</option>
+      </select>
+    </div>
+    <div>
+      <label class="label-field" for="sch-level">Study Level</label>
+      <select id="sch-level" class="input-field">
+        <option value="undergrad">Undergraduate</option>
+        <option value="masters">Master's</option>
+        <option value="phd">PhD</option>
+      </select>
+    </div>
+    <div>
+      <label class="label-field" for="sch-gpa">GPA (4.0 scale)</label>
+      <input type="number" id="sch-gpa" class="input-field" min="0" max="4" step="0.1" value="3.5" />
+    </div>
+    <button type="button" id="sch-search" class="btn-primary w-full">Find Scholarships</button>
+    <div id="sch-results" class="space-y-3 hidden"></div>
+  </div>
+</ToolLayout>
+
+<script>
+  const scholarships = [
+    { name: 'Fulbright Foreign Student Program', country: 'usa', level: ['masters', 'phd'], minGpa: 3.0, amount: 'Full Funding', slug: 'fulbright-scholarship-guide' },
+    { name: 'Chevening Scholarships', country: 'uk', level: ['masters'], minGpa: 3.3, amount: 'Full Funding', slug: 'chevening-scholarship-uk' },
+    { name: 'Vanier Canada Graduate Scholarships', country: 'canada', level: ['phd'], minGpa: 3.7, amount: 'CAD $50,000/yr', slug: 'vanier-canada-graduate-scholarships' },
+    { name: 'Australia Awards', country: 'australia', level: ['masters', 'phd'], minGpa: 3.0, amount: 'Full Funding', slug: 'australia-awards-scholarships' },
+    { name: 'DAAD Scholarships', country: 'germany', level: ['masters', 'phd'], minGpa: 3.0, amount: '€850–€1,200/mo', slug: 'daad-scholarships-germany' },
+    { name: 'Commonwealth Scholarships', country: 'uk', level: ['masters'], minGpa: 3.0, amount: 'Full Funding', slug: 'commonwealth-scholarships' },
+    { name: 'Merit-Based University Scholarships', country: 'any', level: ['undergrad', 'masters'], minGpa: 3.5, amount: '25–100% tuition', slug: 'merit-scholarships-international-students' },
+  ];
+
+  document.getElementById('sch-search')?.addEventListener('click', () => {
+    const country = (document.getElementById('sch-country') as HTMLSelectElement).value;
+    const level = (document.getElementById('sch-level') as HTMLSelectElement).value;
+    const gpa = parseFloat((document.getElementById('sch-gpa') as HTMLInputElement).value) || 0;
+    const matches = scholarships.filter((s) =>
+      (s.country === country || s.country === 'any') && s.level.includes(level) && gpa >= s.minGpa
+    );
+    const results = document.getElementById('sch-results');
+    if (results) {
+      results.classList.remove('hidden');
+      results.innerHTML = matches.length
+        ? matches.map((s) => `<a href="/guides/${s.slug}" class="block rounded-xl border p-4 hover:border-brand-teal"><strong>${s.name}</strong><br><span class="text-sm text-brand-slate">${s.amount}</span></a>`).join('')
+        : '<p class="text-brand-slate">No exact matches. Try lowering GPA requirement or broadening country selection. <a href="/scholarships" class="text-brand-teal">Browse all scholarships</a></p>';
+    }
+  });
+</script>

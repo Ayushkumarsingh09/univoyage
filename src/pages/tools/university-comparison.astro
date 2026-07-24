@@ -1,0 +1,46 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { universities } from '../../data/universities';
+---
+
+<ToolLayout title="University Comparison Tool" description="Compare universities side by side on rankings, acceptance rates, and tuition." toolSlug="university-comparison">
+  <div class="card space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="label-field" for="uni-a">University A</label>
+        <select id="uni-a" class="input-field">
+          {universities.map((u) => <option value={u.slug}>{u.name}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="label-field" for="uni-b">University B</label>
+        <select id="uni-b" class="input-field">
+          {universities.map((u, i) => <option value={u.slug} selected={i === 1}>{u.name}</option>)}
+        </select>
+      </div>
+    </div>
+    <div id="uni-compare" class="overflow-x-auto"></div>
+  </div>
+</ToolLayout>
+
+<script define:vars={{ universities }}>
+  const data = universities;
+  function compare() {
+    const a = data.find((u) => u.slug === document.getElementById('uni-a').value);
+    const b = data.find((u) => u.slug === document.getElementById('uni-b').value);
+    if (!a || !b) return;
+    const rows = [
+      ['Global Ranking', `#${a.ranking}`, `#${b.ranking}`],
+      ['Country', a.country, b.country],
+      ['Acceptance Rate', a.acceptanceRate, b.acceptanceRate],
+      ['Tuition', a.tuition, b.tuition],
+      ['Students', a.students, b.students],
+      ['Founded', a.founded, b.founded],
+      ['Type', a.type, b.type],
+    ];
+    document.getElementById('uni-compare').innerHTML = `<table class="w-full text-sm"><thead><tr class="border-b"><th class="p-3 text-left">Metric</th><th class="p-3 text-left">${a.name}</th><th class="p-3 text-left">${b.name}</th></tr></thead><tbody>${rows.map(([m, va, vb]) => `<tr class="border-b"><td class="p-3 font-medium text-brand-slate">${m}</td><td class="p-3">${va}</td><td class="p-3">${vb}</td></tr>`).join('')}</tbody></table>`;
+  }
+  document.getElementById('uni-a')?.addEventListener('change', compare);
+  document.getElementById('uni-b')?.addEventListener('change', compare);
+  compare();
+</script>
