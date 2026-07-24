@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none" aria-label="UniVoyage">
+  <circle cx="24" cy="24" r="20" fill="#0A1628"/>
+  <path d="M24 10C17 10 12 15 12 21c0 5 3 9 7 11l-1.5 4h9l-1.5-4c4-2 7-6 7-11 0-6-5-11-12-11z" fill="#00C9A7"/>
+  <circle cx="24" cy="19" r="5" fill="#0A1628"/>
+  <path d="M17 30h14" stroke="#F4B942" stroke-width="2" stroke-linecap="round"/>
+  <text x="56" y="32" font-family="Outfit, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0A1628">Uni</text>
+  <text x="96" y="32" font-family="Outfit, system-ui, sans-serif" font-size="24" font-weight="700" fill="#00C9A7">Voyage</text>
+</svg>

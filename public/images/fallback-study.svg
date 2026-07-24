@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" aria-hidden="true">
+  <rect width="1200" height="630" fill="#0A1628"/>
+  <circle cx="600" cy="280" r="120" fill="#132238"/>
+  <path d="M480 380h240l-40 80H520l-40-80z" fill="#00C9A7" opacity="0.9"/>
+  <rect x="540" y="200" width="120" height="160" rx="8" fill="#4A90D9" opacity="0.5"/>
+  <circle cx="600" cy="160" r="36" fill="#F4B942"/>
+  <text x="600" y="520" text-anchor="middle" fill="#64748B" font-family="system-ui,sans-serif" font-size="28">UniVoyage</text>
+</svg>
